@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIS-Enhanced Pedestrian Flow Simulator</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Leaflet Plugins -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+
+    <style>
+        .gis-controls {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #ecf0f1;
+            border-radius: 5px;
+        }
+
+        .location-input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .map-container {
+            position: relative;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #map {
+            width: 800px;
+            height: 600px;
+            position: relative;
+            z-index: 1;
+        }
+
+        #simulation-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .simulation-mode {
+            background: rgba(52, 152, 219, 0.1);
+            border: 2px solid #3498db;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .simulation-mode.active {
+            background: rgba(46, 204, 113, 0.1);
+            border-color: #2ecc71;
+        }
+
+        @media (max-width: 768px) {
+            #map {
+                width: 100%;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GIS-Enhanced Pedestrian Flow Simulator</h1>
+            <p>Simulate pedestrian movement on real-world maps using OpenStreetMap data</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls-panel">
+                <div class="gis-controls">
+                    <h4>Location Settings</h4>
+                    <input type="text" id="location-search" class="location-input"
+                           placeholder="Search for a location (e.g., Times Square, New York)">
+                    <button id="search-location">Search Location</button>
+                    <button id="use-current-location">Use Current Location</button>
+
+                    <div class="simulation-mode" id="canvas-mode">
+                        <input type="radio" name="sim-mode" id="canvas-radio" value="canvas">
+                        <label for="canvas-radio">Canvas Simulation</label>
+                    </div>
+
+                    <div class="simulation-mode" id="map-mode">
+                        <input type="radio" name="sim-mode" id="map-radio" value="map" checked>
+                        <label for="map-radio">Map-based Simulation</label>
+                    </div>
+                </div>
+
+                <h3>Simulation Controls</h3>
+
+                <div class="control-group">
+                    <label for="pedestrian-count">Pedestrians: <span id="pedestrian-count-value">50</span></label>
+                    <input type="range" id="pedestrian-count" min="10" max="200" value="50">
+                </div>
+
+                <div class="control-group">
+                    <label for="speed">Speed: <span id="speed-value">1.0</span></label>
+                    <input type="range" id="speed" min="0.1" max="3.0" step="0.1" value="1.0">
+                </div>
+
+                <div class="control-group">
+                    <label for="destination-spread">Destination Spread: <span id="destination-spread-value">0.5</span></label>
+                    <input type="range" id="destination-spread" min="0.1" max="1.0" step="0.1" value="0.5">
+                </div>
+
+                <div class="control-group">
+                    <label for="simulation-scale">Map Scale: <span id="simulation-scale-value">1.0</span></label>
+                    <input type="range" id="simulation-scale" min="0.1" max="5.0" step="0.1" value="1.0">
+                </div>
+
+                <div class="control-buttons">
+                    <button id="start-btn">Start Simulation</button>
+                    <button id="pause-btn">Pause</button>
+                    <button id="reset-btn">Reset</button>
+                    <button id="load-buildings">Load Buildings</button>
+                    <button id="load-paths">Load Pathways</button>
+                </div>
+
+                <div class="stats">
+                    <h4>Statistics</h4>
+                    <div class="stat-item">
+                        <span>Active Pedestrians:</span>
+                        <span id="active-count">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Average Speed:</span>
+                        <span id="avg-speed">0.0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Congestion Level:</span>
+                        <span id="congestion">Low</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Map Center:</span>
+                        <span id="map-center">Loading...</span>
+                    </div>
+                </div>
+
+                <div class="gis-info">
+                    <h4>GIS Data</h4>
+                    <div class="stat-item">
+                        <span>Buildings Loaded:</span>
+                        <span id="buildings-count">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Paths Loaded:</span>
+                        <span id="paths-count">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>POIs Found:</span>
+                        <span id="pois-count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="simulation-area">
+                <div class="map-container">
+                    <div id="map"></div>
+                    <canvas id="simulation-overlay" width="800" height="600"></canvas>
+                </div>
+
+                <!-- Fallback canvas for non-GIS mode -->
+                <canvas id="simulation-canvas" width="800" height="600" style="display: none;"></canvas>
+
+                <div class="canvas-overlay">
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color pedestrian"></div>
+                            <span>Pedestrians</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color obstacle"></div>
+                            <span>Buildings</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color destination"></div>
+                            <span>Destinations</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #f39c12;"></div>
+                            <span>Pathways</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Leaflet Draw Plugin -->
+    <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+
+    <!-- Turf.js for geometric calculations -->
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+
+    <!-- Our modules -->
+    <script src="js/gis-utils.js"></script>
+    <script src="js/osm-loader.js"></script>
+    <script src="js/gis-pedestrian.js"></script>
+    <script src="js/gis-simulation.js"></script>
+    <script src="js/gis-app.js"></script>
+</body>
+</html>

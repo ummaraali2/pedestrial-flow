@@ -26,6 +26,11 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
+// GIS-enhanced version route
+app.get('/gis', (req, res) => {
+    res.sendFile(path.join(__dirname, '../public/gis.html'));
+});
+
 // API endpoint to get simulation statistics
 app.get('/api/stats', (req, res) => {
     res.json({

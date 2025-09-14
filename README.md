@@ -4,6 +4,7 @@ A real-time simulation system that visualizes and analyzes pedestrian movement p
 
 ## 🚀 Features
 
+### Core Simulation
 - **Real-time Simulation**: Interactive pedestrian flow simulation with customizable parameters
 - **Agent-based Modeling**: Individual pedestrian behavior with realistic movement patterns
 - **Dynamic Obstacles**: Interactive environment with clickable obstacle placement
@@ -12,24 +13,39 @@ A real-time simulation system that visualizes and analyzes pedestrian movement p
 - **Responsive Design**: Works on both desktop and mobile devices
 - **WebSocket Support**: Real-time data broadcasting for multi-user scenarios
 
+### 🌍 NEW: GIS Integration
+- **Real-world Mapping**: Simulation overlay on actual OpenStreetMap data
+- **Location Search**: Search and simulate any real-world location
+- **Building Footprints**: Automatically load building data as obstacles
+- **Pedestrian Pathways**: Import sidewalks, footways, and crossings from OSM
+- **Points of Interest**: Use real destinations like shops, restaurants, transit stops
+- **Coordinate Systems**: Support for geographic coordinate transformations
+- **Pathway Following**: Intelligent pedestrian routing along real pathways
+- **Multiple View Modes**: Switch between map-based and abstract canvas simulations
+
 ## 🛠️ Technology Stack
 
 ### Frontend
 - **HTML5 Canvas**: High-performance 2D graphics for simulation rendering
+- **Leaflet.js**: Interactive maps with OpenStreetMap integration
 - **Vanilla JavaScript**: Pure JS implementation for optimal performance
 - **CSS3**: Modern responsive design with flexbox layout
 - **WebSocket Client**: Real-time communication with backend
+- **Turf.js**: Geospatial analysis and geometric calculations
 
 ### Backend
 - **Node.js**: Server-side JavaScript runtime
 - **Express.js**: Web application framework
 - **WebSocket (ws)**: Real-time bidirectional communication
 - **CORS**: Cross-origin resource sharing support
+- **Axios**: HTTP client for external API requests
+- **Proj4**: Coordinate system transformations
 
-### Future Integrations
-- **PostGIS**: Geospatial database for real-world mapping data
-- **Leaflet**: Interactive maps for geographic context
-- **Open Data APIs**: Integration with urban planning datasets
+### GIS & Mapping
+- **OpenStreetMap**: Real-world geographic data source
+- **Overpass API**: OSM data query and retrieval
+- **Nominatim**: Location search and geocoding
+- **Leaflet Plugins**: Enhanced mapping functionality
 
 ## 📦 Installation
 
@@ -50,7 +66,8 @@ A real-time simulation system that visualizes and analyzes pedestrian movement p
    ```
 
 4. **Open your browser**:
-   Navigate to `http://localhost:3000`
+   - Basic simulation: `http://localhost:3000`
+   - **GIS-enhanced version**: `http://localhost:3000/gis`
 
 ## 🎮 Usage
 
@@ -63,6 +80,21 @@ A real-time simulation system that visualizes and analyzes pedestrian movement p
   - Number of pedestrians (10-200)
   - Movement speed (0.1-3.0)
   - Destination spread (0.1-1.0)
+
+### 🌍 GIS Mode Controls (New!)
+
+- **Location Search**: Search for any real-world location by name
+- **Load GIS Data**: Click "Load Buildings" and "Load Pathways" buttons
+- **Switch Modes**: Toggle between map-based and canvas simulations
+- **Map Interaction**: Click on map to add temporary destinations
+- **View Controls**: Pan, zoom, and explore real-world locations
+
+### Keyboard Shortcuts
+
+- `Space`: Start/Pause simulation
+- `R`: Reset simulation
+- `L`: Load GIS data for current map view
+- `M`: Toggle between map and canvas modes
 
 ### Simulation Parameters
 
@@ -190,13 +222,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - Built with open-source technologies for accessibility
 - Designed for educational and professional use
 
-## 📞 Support
 
-For questions, issues, or contributions, please:
-1. Check the [Issues](../../issues) page
-2. Create a new issue with detailed description
-3. Contact the development team
-
----
-
-Built with ❤️ for better urban spaces and pedestrian experiences.

@@ -2,7 +2,7 @@
 
 A real-time simulation system that visualizes and analyzes pedestrian movement patterns through urban spaces using agent-based modeling. This tool helps urban planners and designers identify bottlenecks, optimize pathway design, and improve pedestrian flow efficiency.
 
-## 🚀 Features
+## Features
 
 ### Core Simulation
 - **Real-time Simulation**: Interactive pedestrian flow simulation with customizable parameters
@@ -47,7 +47,7 @@ A real-time simulation system that visualizes and analyzes pedestrian movement p
 - **Nominatim**: Location search and geocoding
 - **Leaflet Plugins**: Enhanced mapping functionality
 
-## 📦 Installation
+## Installation
 
 1. **Clone the repository**:
    ```bash
@@ -69,7 +69,7 @@ A real-time simulation system that visualizes and analyzes pedestrian movement p
    - Basic simulation: `http://localhost:3000`
    - **GIS-enhanced version**: `http://localhost:3000/gis`
 
-## 🎮 Usage
+## Usage
 
 ### Basic Controls
 
@@ -81,7 +81,7 @@ A real-time simulation system that visualizes and analyzes pedestrian movement p
   - Movement speed (0.1-3.0)
   - Destination spread (0.1-1.0)
 
-### 🌍 GIS Mode Controls (New!)
+### GIS Mode Controls (New!)
 
 - **Location Search**: Search for any real-world location by name
 - **Load GIS Data**: Click "Load Buildings" and "Load Pathways" buttons
@@ -108,7 +108,7 @@ A real-time simulation system that visualizes and analyzes pedestrian movement p
 - **Average Speed**: Current average movement speed
 - **Congestion Level**: Calculated based on proximity between agents
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 pedestrian-flow-simulator/
@@ -125,7 +125,7 @@ pedestrian-flow-simulator/
 └── README.md            # This file
 ```
 
-## 🔧 API Endpoints
+## API Endpoints
 
 ### REST API
 - `GET /api/stats` - Get simulation statistics
@@ -139,7 +139,7 @@ pedestrian-flow-simulator/
 - `get_stats` - Request real-time statistics
 - `join_room` - Join simulation room
 
-## 🎯 Use Cases
+## Use Cases
 
 ### Urban Planning
 - Analyze pedestrian flow in public spaces
@@ -159,7 +159,7 @@ pedestrian-flow-simulator/
 - Bus stop placement planning
 - Pedestrian bridge design
 
-## 🚀 Deployment
+## Deployment
 
 ### Local Development
 ```bash
@@ -177,7 +177,7 @@ The application is ready for deployment on platforms like:
 Environment variables:
 - `PORT`: Server port (default: 3000)
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/new-feature`)
@@ -212,11 +212,11 @@ Environment variables:
 - **Browser Compatibility**: Modern browsers with Canvas support
 - **Mobile Performance**: Optimized for mobile devices
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Inspired by crowd dynamics research and urban planning best practices
 - Built with open-source technologies for accessibility
